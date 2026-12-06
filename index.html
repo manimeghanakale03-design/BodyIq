@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>BODY IQ | BMI Calculator</title>
+
+    <meta
+        name="description"
+        content="BMI calculator for adults. Enter height and weight to see your BMI, category and healthy weight range."
+    >
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        try {
+            if (localStorage.getItem("theme") === "dark") {
+                document.documentElement.dataset.theme = "dark";
+            }
+        } catch {}
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <div class="topbar">
+            <img
+                class="sbtet"
+                src="sbtet-logo.png"
+                alt="State Board of Technical Education and Training, Telangana"
+            >
+
+            <p class="dept">Department of Technical Education<p>
+
+            <button type="button" class="tool" id="fullscreen">
+                Full screen
+            </button>
+
+            <button type="button" class="tool" id="theme">
+                Dark mode
+            </button>
+        </div>
+
+        <div class="brand">
+            <img src="logo.svg" alt="BODY IQ logo">
+
+            <h1>BODY IQ</h1>
+
+            <p class="quote">
+                <b>BMI Calculator</b>
+                Decode your body. Know your body, live a healthy life, stay fit.
+            </p>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="board">
+
+            <div class="column">
+
+                <div class="card control weight">
+
+                    <label for="weight">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 8h14l2 13H3zM12 8V4M8 14a4 4 0 0 1 8 0M12 14l2-3"/>
+                        </svg>
+                        Weight (kg)
+                    </label>
+
+                    <input
+                        id="weight"
+                        class="value"
+                        inputmode="none"
+                        autocomplete="off"
+                        maxlength="6"
+                        value="60"
+                    >
+
+                    <div class="slide">
+                        <button
+                            type="button"
+                            data-step="-1"
+                            data-for="weight"
+                            aria-label="Decrease weight"
+                        >&minus;</button>
+
+                        <input
+                            type="range"
+                            id="weight-range"
+                            min="30"
+                            max="200"
+                            step="0.5"
+                            value="60"
+                            aria-label="weight slider"
+                        >
+
+                        <button
+                            type="button"
+                            data-step="1"
+                            data-for="weight"
+                            aria-label="Increase weight"
+                        >+</button>
+                    </div>
+
+                    <div class="ends">
+                        <span>30 kg</span>
+                        <span>Tap the number to type</span>
+                        <span>200 kg</span>
+                    </div>
+
+                </div>
+
+                <div class="card control height">
+
+                    <label for="height">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 16L16 3l5 5L8 21zM7 12l3 3M10 9l2 2M13 6l3 3"/>
+                        </svg>
+                        Height (cm)
+                    </label>
+
+                    <input
+                        id="height"
+                        class="value"
+                        inputmode="none"
+                        autocomplete="off"
+                        maxlength="6"
+                        value="165"
+                    >
+
+                    <div class="slide">
+                        <button
+                            type="button"
+                            data-step="-1"
+                            data-for="height"
+                            aria-label="Decrease height"
+                        >&minus;</button>
+
+                        <input
+                            type="range"
+                            id="height-range"
+                            min="100"
+                            max="250"
+                            step="1"
+                            value="165"
+                            aria-label="height slider"
+                        >
+
+                        <button
+                            type="button"
+                            data-step="1"
+                            data-for="height"
+                            aria-label="Increase height"
+                        >+</button>
+                    </div>
+
+                    <div class="ends">
+                        <span>100 cm</span>
+                        <span>Tap the number to type</span>
+                        <span>250 cm</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="column">
+
+                <div class="card meter" aria-live="polite">
+
+                    <h2>Your BMI</h2>
+
+                    <svg
+                        viewBox="-14 -10 248 135"
+                        role="img"
+                        aria-label="BMI meter"
+                    >
+                        <g class="arcs">
+                            <path
+                                d="M20.00 110.00A90 90 0 0 1 44.95 47.80"
+                                stroke="#2b8fd0"
+                            />
+
+                            <path
+                                d="M44.95 47.80A90 90 0 0 1 89.97 22.26"
+                                stroke="#25985a"
+                            />
+
+                            <path
+                                d="M89.97 22.26A90 90 0 0 1 130.03 22.26"
+                                stroke="#d99000"
+                            />
+
+                            <path
+                                d="M130.03 22.26A90 90 0 0 1 166.11 39.64"
+                                stroke="#e06a1b"
+                            />
+
+                            <path
+                                d="M166.11 39.64A90 90 0 0 1 200.00 110.00"
+                                stroke="#c93535"
+                            />
+                        </g>
+
+                        <g class="ticks">
+                            <text x="30.49" y="33.98">18.5</text>
+                            <text x="85.52" y="2.76">25</text>
+                            <text x="134.48" y="2.76">30</text>
+                            <text x="178.58" y="24.00">35</text>
+                        </g>
+
+                        <g id="needle" hidden>
+                            <path d="M106 110L110 32L114 110Z"/>
+                        </g>
+
+                        <circle cx="110" cy="110" r="9"/>
+                    </svg>
+
+                    <p id="bmi">--</p>
+                    <p id="category">Press Calculate BMI</p>
+                    <p id="range"></p>
+
+                </div>
+
+                <p class="card message" id="message">
+                    Set your weight and height to begin.
+                </p>
+
+            </div>
+
+            <div class="card figure" id="figure">
+
+                <svg viewBox="0 0 120 200" aria-hidden="true">
+                    <ellipse
+                        cx="60"
+                        cy="192"
+                        rx="34"
+                        ry="5"
+                        fill="#0001"
+                    />
+
+                    <path
+                        d="M51 140v46M69 140v46"
+                        stroke="#23303f"
+                        stroke-width="11"
+                        stroke-linecap="round"
+                    />
+
+                    <path
+                        d="M45 92l-9 38M75 92l9 38"
+                        stroke="#e9b48a"
+                        stroke-width="9"
+                        stroke-linecap="round"
+                    />
+
+                    <rect
+                        x="54"
+                        y="62"
+                        width="12"
+                        height="18"
+                        fill="#e9b48a"
+                    />
+
+                    <ellipse
+                        class="body"
+                        cx="60"
+                        cy="112"
+                        rx="19"
+                        ry="38"
+                        fill="#2b8fd0"
+                    />
+
+                    <circle
+                        cx="60"
+                        cy="42"
+                        r="27"
+                        fill="#f2c29a"
+                    />
+
+                    <path
+                        d="M33 40C32 8 88 8 87 40Q72 24 56 28Q42 28 33 40Z"
+                        fill="#4a3022"
+                    />
+
+                    <circle cx="50" cy="43" r="3" fill="#23303f"/>
+                    <circle cx="70" cy="43" r="3" fill="#23303f"/>
+
+                    <path
+                        d="M50 53q10 9 20 0"
+                        fill="none"
+                        stroke="#23303f"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                    />
+                </svg>
+
+                <p class="bubble" id="say">
+                    Ready when you are
+                </p>
+
+                <ul id="tips"></ul>
+
+            </div>
+
+            <p id="error" role="alert"></p>
+
+            <button type="button" id="calculate">
+                CALCULATE BMI
+            </button>
+
+        </section>
+
+        <section class="board guide">
+
+            <h2>BMI Guide</h2>
+
+            <ol>
+
+                <li data-cat="under">
+                    <svg viewBox="0 0 120 200" aria-hidden="true">
+                        <ellipse cx="60" cy="192" rx="34" ry="5" fill="#0001"/>
+                        <path d="M51 140v46M69 140v46" stroke="#23303f" stroke-width="11" stroke-linecap="round"/>
+                        <path d="M49 92l-9 38M71 92l9 38" stroke="#e9b48a" stroke-width="9" stroke-linecap="round"/>
+                        <rect x="54" y="62" width="12" height="18" fill="#e9b48a"/>
+                        <ellipse class="body" cx="60" cy="112" rx="15" ry="38" fill="#2b8fd0"/>
+                        <circle cx="60" cy="42" r="27" fill="#f2c29a"/>
+                        <path d="M33 40C32 8 88 8 87 40Q72 24 56 28Q42 28 33 40Z" fill="#4a3022"/>
+                        <circle cx="50" cy="43" r="3" fill="#23303f"/>
+                        <circle cx="70" cy="43" r="3" fill="#23303f"/>
+                        <path d="M50 53q10 9 20 0" fill="none" stroke="#23303f" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+
+                    <b>Underweight</b>
+                    <span>Below 18.5</span>
+                    <small>Increase weight</small>
+                </li>
+
+                <li data-cat="normal">
+                    <svg viewBox="0 0 120 200" aria-hidden="true">
+                        <ellipse cx="60" cy="192" rx="34" ry="5" fill="#0001"/>
+                        <path d="M51 140v46M69 140v46" stroke="#23303f" stroke-width="11" stroke-linecap="round"/>
+                        <path d="M45 92l-9 38M75 92l9 38" stroke="#e9b48a" stroke-width="9" stroke-linecap="round"/>
+                        <rect x="54" y="62" width="12" height="18" fill="#e9b48a"/>
+                        <ellipse class="body" cx="60" cy="112" rx="19" ry="38" fill="#25985a"/>
+                        <circle cx="60" cy="42" r="27" fill="#f2c29a"/>
+                        <path d="M33 40C32 8 88 8 87 40Q72 24 56 28Q42 28 33 40Z" fill="#4a3022"/>
+                        <circle cx="50" cy="43" r="3" fill="#23303f"/>
+                        <circle cx="70" cy="43" r="3" fill="#23303f"/>
+                        <path d="M50 53q10 9 20 0" fill="none" stroke="#23303f" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+
+                    <b>Normal</b>
+                    <span>18.5 to 24.9</span>
+                    <small>Maintain weight</small>
+                </li>
+
+                <li data-cat="over">
+                    <svg viewBox="0 0 120 200" aria-hidden="true">
+                        <ellipse cx="60" cy="192" rx="34" ry="5" fill="#0001"/>
+                        <path d="M51 140v46M69 140v46" stroke="#23303f" stroke-width="11" stroke-linecap="round"/>
+                        <path d="M39 92l-9 38M81 92l9 38" stroke="#e9b48a" stroke-width="9" stroke-linecap="round"/>
+                        <rect x="54" y="62" width="12" height="18" fill="#e9b48a"/>
+                        <ellipse class="body" cx="60" cy="112" rx="25" ry="38" fill="#d99000"/>
+                        <circle cx="60" cy="42" r="27" fill="#f2c29a"/>
+                        <path d="M33 40C32 8 88 8 87 40Q72 24 56 28Q42 28 33 40Z" fill="#4a3022"/>
+                        <circle cx="50" cy="43" r="3" fill="#23303f"/>
+                        <circle cx="70" cy="43" r="3" fill="#23303f"/>
+                        <path d="M50 53q10 9 20 0" fill="none" stroke="#23303f" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+
+                    <b>Overweight</b>
+                    <span>25 to 29.9</span>
+                    <small>Lose weight</small>
+                </li>
+
+                <li data-cat="obese">
+                    <svg viewBox="0 0 120 200" aria-hidden="true">
+                        <ellipse cx="60" cy="192" rx="34" ry="5" fill="#0001"/>
+                        <path d="M51 140v46M69 140v46" stroke="#23303f" stroke-width="11" stroke-linecap="round"/>
+                        <path d="M33 92l-9 38M87 92l9 38" stroke="#e9b48a" stroke-width="9" stroke-linecap="round"/>
+                        <rect x="54" y="62" width="12" height="18" fill="#e9b48a"/>
+                        <ellipse class="body" cx="60" cy="112" rx="31" ry="38" fill="#e06a1b"/>
+                        <circle cx="60" cy="42" r="27" fill="#f2c29a"/>
+                        <path d="M33 40C32 8 88 8 87 40Q72 24 56 28Q42 28 33 40Z" fill="#4a3022"/>
+                        <circle cx="50" cy="43" r="3" fill="#23303f"/>
+                        <circle cx="70" cy="43" r="3" fill="#23303f"/>
+                        <path d="M50 53q10 9 20 0" fill="none" stroke="#23303f" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+
+                    <b>Obese</b>
+                    <span>30 to 34.9</span>
+                    <small>Lose weight</small>
+                </li>
+
+                <li data-cat="severe">
+                    <svg viewBox="0 0 120 200" aria-hidden="true">
+                        <ellipse cx="60" cy="192" rx="34" ry="5" fill="#0001"/>
+                        <path d="M51 140v46M69 140v46" stroke="#23303f" stroke-width="11" stroke-linecap="round"/>
+                        <path d="M27 92l-9 38M93 92l9 38" stroke="#e9b48a" stroke-width="9" stroke-linecap="round"/>
+                        <rect x="54" y="62" width="12" height="18" fill="#e9b48a"/>
+                        <ellipse class="body" cx="60" cy="112" rx="37" ry="38" fill="#c93535"/>
+                        <circle cx="60" cy="42" r="27" fill="#f2c29a"/>
+                        <path d="M33 40C32 8 88 8 87 40Q72 24 56 28Q42 28 33 40Z" fill="#4a3022"/>
+                        <circle cx="50" cy="43" r="3" fill="#23303f"/>
+                        <circle cx="70" cy="43" r="3" fill="#23303f"/>
+                        <path d="M50 53q10 9 20 0" fill="none" stroke="#23303f" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+
+                    <b>Severely obese</b>
+                    <span>35 and above</span>
+                    <small>Consult a doctor</small>
+                </li>
+
+            </ol>
+
+        </section>
+
+        <section class="board health">
+
+            <h2>Health Tips</h2>
+
+            <ul>
+
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 8c-3-3-9-1-8 5 1 5 4 8 8 6 4 2 7-1 8-6 1-6-5-8-8-5zM12 8c0-3 2-5 4-5"/>
+                    </svg>
+                    <span>Eat healthy</span>
+                </li>
+
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3C8 9 5 12 5 15a7 7 0 0 0 14 0c0-3-3-6-7-12z"/>
+                    </svg>
+                    <span>Drink water</span>
+                </li>
+
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="14" cy="4" r="2"/>
+                        <path d="M6 11l4-3 4 1 2 4 3 1M13 10l-2 5 4 3v4M11 15l-3 4H4"/>
+                    </svg>
+                    <span>Stay active</span>
+                </li>
+
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/>
+                    </svg>
+                    <span>Sleep well</span>
+                </li>
+
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="5" r="2"/>
+                        <path d="M12 8v7M5 13l7-3 7 3M4 20l8-5 8 5M4 20h16"/>
+                    </svg>
+                    <span>Reduce stress</span>
+                </li>
+
+                <li>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 20C-4 10 6-1 12 7c6-8 16 3 0 13z"/>
+                    </svg>
+                    <span>Love yourself</span>
+                </li>
+
+            </ul>
+
+            <p class="note">
+                For adults 18 and over. BMI is a screening guide, not a diagnosis.
+                Lower cut-offs are often used for Indians.
+            </p>
+
+        </section>
+
+    </main>
+
+    <div id="pad" hidden>
+
+        <div
+            class="sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pad-title"
+        >
+
+            <h2 id="pad-title"></h2>
+
+            <output id="pad-value"></output>
+
+            <div class="keys">
+                <button type="button" data-key="1">1</button>
+                <button type="button" data-key="2">2</button>
+                <button type="button" data-key="3">3</button>
+                <button type="button" data-key="4">4</button>
+                <button type="button" data-key="5">5</button>
+                <button type="button" data-key="6">6</button>
+                <button type="button" data-key="7">7</button>
+                <button type="button" data-key="8">8</button>
+                <button type="button" data-key="9">9</button>
+                <button type="button" data-key=".">.</button>
+                <button type="button" data-key="0">0</button>
+                <button type="button" data-key="back">Delete</button>
+            </div>
+
+            <p id="pad-error" role="alert"></p>
+
+            <div class="pad-actions">
+                <button type="button" id="pad-cancel">
+                    Cancel
+                </button>
+
+                <button type="button" id="pad-ok">
+                    Done
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="calc.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
